@@ -1,0 +1,24 @@
+tarefa_consulta:
+  description: >
+    Consultar o banco de dados MySQL para responder exatamente à pergunta: {topic}.
+    Execute apenas as consultas necessárias para responder à pergunta.
+    Retorne exclusivamente um JSON estruturado contendo:
+      - colunas
+      - linhas de valores
+    Não inclua texto adicional.
+    Após gerar o JSON válido, finalize a tarefa.
+  expected_output: >
+    Um JSON válido contendo a resposta objetiva para {topic}.
+
+tarefa_relatorio:
+  description: >
+    Criar um relatório em markdown baseado exclusivamente no JSON fornecido pelo pesquisador.
+    O relatório deve conter exatamente:
+      - Um título
+      - Um resumo executivo
+      - Uma seção com os resultados
+      - Uma conclusão
+    Não adicione novas análas ou novas consultas.
+    Após escrever essas seções, finalize a tarefa.
+  expected_output: >
+    Relatório final em markdown com 4 seções definidas.
