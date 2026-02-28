@@ -1,8 +1,10 @@
-import os
 from crewai import Agent, Crew, LLM, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from typing import List
+
+from analistas_relatorios_mysql.settings import build_llm
+from analistas_relatorios_mysql.tools import get_mysql_tools
 
 @CrewBase
 class CrewAnalistaMysql():
@@ -13,17 +15,7 @@ class CrewAnalistaMysql():
 
     @staticmethod
     def _get_llm() -> LLM:
-        model = os.getenv("MODEL", "ollama/qwen2.5:3b")
-        
-        if model.startswith("ollama/"):
-            base_url = os.getenv("BASE_URL", "http://localhost:11434")
-            return LLM(model=model, base_url=base_url)
-        
-        elif model.startswith("groq/"):
-            return LLM(model=model, api_key=os.getenv("GROQ_API_KEY"))
-        
-        else:
-            return LLM(model=model)
+        return build_llm()
 
     @agent
     def gerente_crew(self) -> Agent:
@@ -40,6 +32,7 @@ class CrewAnalistaMysql():
             config=self.agents_config['analista_consultor'],
             verbose=True,
             llm=self._get_llm(),
+            tools=get_mysql_tools(),
         )
 
     @agent

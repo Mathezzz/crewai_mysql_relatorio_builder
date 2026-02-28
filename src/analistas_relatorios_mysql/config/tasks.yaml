@@ -1,6 +1,11 @@
 tarefa_consulta:
   description: >
     Consultar o banco de dados MySQL para responder exatamente à pergunta: {topic}.
+    Use as ferramentas para:
+      - descobrir tabelas e views
+      - inspecionar colunas de tabelas
+      - consultar views por nome
+      - executar SQL validado em modo somente leitura
     Execute apenas as consultas necessárias para responder à pergunta.
     Retorne exclusivamente um JSON estruturado contendo:
       - colunas

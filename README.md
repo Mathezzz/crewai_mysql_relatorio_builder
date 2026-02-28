@@ -58,25 +58,77 @@ pip install -e .
 
 O projeto lê estas variáveis em tempo de execução:
 
-- `MODEL` (default: `ollama/qwen2.5:3b`)
-- `BASE_URL` (default: `http://localhost:11434`, usado para modelos `ollama/...`)
-- `GROQ_API_KEY` (usado para modelos `groq/...`)
+- `LLM_PROVIDER` (ex.: `ollama`, `groq`, `openai`)
+- `LLM_MODEL` (nome do modelo; pode ser só o nome, ex.: `qwen2.5:3b`)
+- `LLM_BASE_URL` (necessário para provedores locais como Ollama)
+- `LLM_API_KEY` (chave do provedor quando aplicável)
+- `LLM_TEMPERATURE` (default: `0`)
+
+Compatibilidade legada (opcional):
+
+- `MODEL`
+- `BASE_URL`
+- `GROQ_API_KEY`
+- `OPENAI_API_KEY`
+
+Para as ferramentas de MySQL, configure também:
+
+- `MYSQL_HOST` (obrigatória)
+- `MYSQL_PORT` (opcional, padrão: `3306`)
+- `MYSQL_USER` (obrigatória)
+- `MYSQL_PASSWORD` (obrigatória)
+- `MYSQL_DATABASE` (obrigatória)
+- `MYSQL_CHARSET` (opcional, padrão: `utf8mb4`)
+- `MYSQL_CONNECT_TIMEOUT` (opcional, padrão: `10`)
+- `MYSQL_QUERY_TIMEOUT_MS` (opcional, padrão: `30000`)
 
 ### Exemplo com Ollama (PowerShell)
 
 ```powershell
-$env:MODEL="ollama/qwen2.5:3b"
-$env:BASE_URL="http://localhost:11434"
+$env:LLM_PROVIDER="ollama"
+$env:LLM_MODEL="qwen2.5:3b"
+$env:LLM_BASE_URL="http://localhost:11434"
+$env:LLM_TEMPERATURE="0"
 ```
 
 ### Exemplo com Groq (PowerShell)
 
 ```powershell
-$env:MODEL="groq/seu-modelo"
-$env:GROQ_API_KEY="sua_chave"
+$env:LLM_PROVIDER="groq"
+$env:LLM_MODEL="llama-3.1-8b-instant"
+$env:LLM_API_KEY="sua_chave"
+$env:LLM_TEMPERATURE="0"
 ```
 
 > Dica: ajuste também as variáveis de conexão MySQL exigidas pela sua configuração/tools no ambiente local.
+
+### Exemplo de MySQL (PowerShell)
+
+```powershell
+$env:MYSQL_HOST="localhost"
+$env:MYSQL_PORT="3306"
+$env:MYSQL_USER="seu_usuario"
+$env:MYSQL_PASSWORD="sua_senha"
+$env:MYSQL_DATABASE="seu_banco"
+```
+
+## Ferramentas MySQL da crew
+
+O agente `analista_consultor` possui as seguintes tools:
+
+- `mysql_listar_tabelas`
+- `mysql_listar_colunas_tabela`
+- `mysql_listar_views`
+- `mysql_consultar_view`
+- `mysql_query_sql_validada`
+
+### Política de segurança da query direta
+
+- A tool de SQL direta permite somente leitura (`SELECT`, `SHOW`, `DESCRIBE`, `EXPLAIN`, `WITH`).
+- Comandos de escrita/alteração são bloqueados.
+- Apenas uma instrução por execução é aceita.
+- Queries sem `LIMIT` recebem `LIMIT` padrão de `100`.
+- Queries com `LIMIT` continuam permitidas, com limite máximo de saída de `1000` linhas.
 
 ## Como executar
 
