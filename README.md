@@ -29,7 +29,7 @@ Processo utilizado: **hierárquico** (`Process.hierarchical`), com memória habi
         ├── crew.py
         └── config/
         |    ├── agents.yaml
-        |   └── tasks.yaml
+        |    └── tasks.yaml
         └── tools
             ├── __init__.py
             ├── db.py
