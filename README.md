@@ -191,3 +191,4 @@ Edite o campo `topic` em `main.py`.
 ## Autor
 
 - Anderson Matheus — andersonmmelo23@outlook.com
+- Linkedin —  [Conecte-se comigo no LinkedIn Clique Aqui 👈](https://www.linkedin.com/in/anderson-matheuzzz/)
