@@ -28,8 +28,13 @@ Processo utilizado: **hierárquico** (`Process.hierarchical`), com memória habi
         ├── main.py
         ├── crew.py
         └── config/
-            ├── agents.yaml
-            └── tasks.yaml
+        |    ├── agents.yaml
+        |   └── tasks.yaml
+        └── tools
+            ├── __init__.py
+            ├── db.py
+            ├── mysql_tools.py
+            └── validation.py
 ```
 
 ## Requisitos
