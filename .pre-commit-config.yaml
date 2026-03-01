@@ -9,3 +9,4 @@ repos:
     rev: v8.18.0
     hooks:
       - id: gitleaks
+        stages: [push]
