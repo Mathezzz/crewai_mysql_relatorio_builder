@@ -24,7 +24,7 @@ tarefa_relatorio:
       - Um resumo executivo
       - Uma seção com os resultados
       - Uma conclusão
-    Não adicione novas análas ou novas consultas.
+    Não adicione novas análises ou novas consultas.
     Após escrever essas seções, finalize a tarefa.
   expected_output: >
     Relatório final em markdown com 4 seções definidas.

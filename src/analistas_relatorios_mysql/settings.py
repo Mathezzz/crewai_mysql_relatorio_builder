@@ -20,6 +20,8 @@ class LlmSettings:
 
 def _provider_from_model(model: str) -> str:
     value = (model or "").strip().lower()
+    if value.startswith("openrouter/"):
+        return "openrouter"
     if value.startswith("ollama/"):
         return "ollama"
     if value.startswith("groq/"):
@@ -34,7 +36,7 @@ def _compose_model(provider: str, model_name: str) -> str:
     clean_model = model_name.strip()
     if "/" in clean_model:
         return clean_model
-    if clean_provider in {"ollama", "groq", "openai"}:
+    if clean_provider in {"openrouter", "ollama", "groq", "openai"}:
         return f"{clean_provider}/{clean_model}"
     return clean_model
 
@@ -46,12 +48,14 @@ def get_llm_settings() -> LlmSettings:
     if not provider and legacy_model:
         provider = _provider_from_model(legacy_model)
     if not provider:
-        provider = "ollama"
+        provider = "openrouter"
 
     model_name = os.getenv("LLM_MODEL", "").strip()
     if not model_name:
         if legacy_model:
             model_name = legacy_model
+        elif provider == "openrouter":
+            model_name = "google/gemini-2.5-flash-lite"
         elif provider == "ollama":
             model_name = "qwen2.5:3b"
         elif provider == "groq":
@@ -62,10 +66,14 @@ def get_llm_settings() -> LlmSettings:
     model = _compose_model(provider, model_name)
 
     base_url = os.getenv("LLM_BASE_URL", "").strip() or os.getenv("BASE_URL", "").strip() or None
+    if provider == "openrouter" and not base_url:
+        base_url = "https://openrouter.ai/api/v1"
     if provider == "ollama" and not base_url:
         base_url = "http://localhost:11434"
 
     api_key = os.getenv("LLM_API_KEY", "").strip() or None
+    if provider == "openrouter" and not api_key:
+        api_key = os.getenv("OPENROUTER_API_KEY", "").strip() or None
     if provider == "groq" and not api_key:
         api_key = os.getenv("GROQ_API_KEY", "").strip() or None
     if provider == "openai" and not api_key:
@@ -75,7 +83,7 @@ def get_llm_settings() -> LlmSettings:
 
     return LlmSettings(
         provider=provider,
-        model=model_name,
+        model=model,
         base_url=base_url,
         api_key=api_key,
         temperature=temperature,

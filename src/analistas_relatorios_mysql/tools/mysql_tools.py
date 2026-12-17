@@ -18,6 +18,28 @@ def _to_json(payload: dict) -> str:
     return json.dumps(payload, ensure_ascii=False)
 
 
+@tool("mysql_show_tables")
+def mysql_show_tables() -> str:
+    """Executa SHOW FULL TABLES para listar tabelas e views do banco atual."""
+    try:
+        result = run_read_query("SHOW FULL TABLES")
+        return _to_json(result)
+    except Exception as exc:
+        return _to_json({"erro": f"Falha ao executar SHOW FULL TABLES: {exc}"})
+
+
+@tool("mysql_describe_tabela")
+def mysql_describe_tabela(tabela: str) -> str:
+    """Executa DESCRIBE em uma tabela ou view para inspecionar suas colunas e tipos."""
+    try:
+        table_name = validate_identifier(tabela, "nome da tabela")
+        quoted_table = quote_identifier(table_name)
+        result = run_read_query(f"DESCRIBE {quoted_table}")
+        return _to_json(result)
+    except Exception as exc:
+        return _to_json({"erro": f"Falha ao executar DESCRIBE: {exc}"})
+
+
 @tool("mysql_listar_tabelas")
 def mysql_listar_tabelas() -> str:
     """Lista as tabelas disponíveis no banco MySQL atual."""
@@ -106,6 +128,8 @@ def mysql_query_sql_validada(sql: str) -> str:
 
 def get_mysql_tools() -> list:
     return [
+        mysql_show_tables,
+        mysql_describe_tabela,
         mysql_listar_tabelas,
         mysql_listar_colunas_tabela,
         mysql_listar_views,
