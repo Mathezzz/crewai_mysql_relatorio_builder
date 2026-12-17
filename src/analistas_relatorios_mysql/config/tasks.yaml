@@ -11,7 +11,8 @@ tarefa_consulta:
       - colunas
       - linhas de valores
     Não inclua texto adicional.
-    Após gerar o JSON válido, finalize a tarefa.
+    Após gerar o JSON válido, finalize a tarefa imediatamente.
+    IMPORTANTE: se a ferramenta já retornou um objeto com as chaves 'colunas' e 'linhas', a tarefa está concluída — não execute novas consultas nem delegue novamente.
   expected_output: >
     Um JSON válido contendo a resposta objetiva para {topic}.
 

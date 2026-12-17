@@ -1,3 +1,5 @@
+import os
+
 from crewai import Agent, Crew, LLM, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
@@ -17,12 +19,17 @@ class CrewAnalistaMysql():
     def _get_llm() -> LLM:
         return build_llm()
 
+    @staticmethod
+    def _get_manager_llm() -> LLM:
+        manager_model = os.getenv("LLM_MANAGER_MODEL", "").strip() or None
+        return build_llm(model_override=manager_model)
+
     @agent
     def gerente_crew(self) -> Agent:
         return Agent(
             config=self.agents_config['gerente_crew'],
             verbose=True,
-            llm=self._get_llm(),
+            llm=self._get_manager_llm(),
             allow_delegation=True,
         )
     
@@ -33,6 +40,7 @@ class CrewAnalistaMysql():
             verbose=True,
             llm=self._get_llm(),
             tools=get_mysql_tools(),
+            allow_delegation=False,
         )
 
     @agent
@@ -63,12 +71,12 @@ class CrewAnalistaMysql():
 
         return Crew(
             agents=[self.analista_consultor(), self.analista_relatorio()],
-            tasks=[self.tarefa_consulta(), self.tarefa_relatorio()], # Automatically created by the @task decorator
+            tasks=[self.tarefa_consulta(), self.tarefa_relatorio()],
             process=Process.hierarchical,
             manager_agent=self.gerente_crew(),
             verbose=True,
-            memory=True,
-            # max_rpm=10,
-            max_iter=10,
-            # output_log_file=True
+            # memory=True,
+            max_rpm=20,
+            max_iter=5,
+            output_log_file=True,
         )

@@ -75,18 +75,18 @@ def get_llm_settings() -> LlmSettings:
 
     return LlmSettings(
         provider=provider,
-        model=model,
+        model=model_name,
         base_url=base_url,
         api_key=api_key,
         temperature=temperature,
     )
 
 
-def build_llm() -> LLM:
+def build_llm(model_override: str | None = None) -> LLM:
     cfg = get_llm_settings()
 
     llm_kwargs = {
-        "model": cfg.model,
+        "model": model_override if model_override else cfg.model,
         "temperature": cfg.temperature,
     }
 
@@ -95,4 +95,5 @@ def build_llm() -> LLM:
     if cfg.api_key:
         llm_kwargs["api_key"] = cfg.api_key
 
+    print(f"[DEBUG LLM] model={llm_kwargs['model']} base_url={llm_kwargs.get('base_url')} api_key={'***' if llm_kwargs.get('api_key') else None}")
     return LLM(**llm_kwargs)
